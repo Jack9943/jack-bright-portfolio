@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jack Bright Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+  </head>
+  <body>
+    <div class="admin-shell">
+      <header class="admin-header">
+        <div class="container header-row">
+          <div class="brand-wrap">
+            <span class="brand-mark">JB</span>
+            <div>
+              <strong>Jack Bright</strong>
+              <small>Admin</small>
+            </div>
+          </div>
+          <button id="logout-button" class="ghost-button hidden" type="button">Log out</button>
+        </div>
+      </header>
+
+      <main class="container admin-main">
+        <section id="login-view" class="auth-panel card">
+          <p class="eyebrow">Protected area</p>
+          <h1>Admin login</h1>
+          <form id="login-form" class="stacked-form">
+            <div class="field-group">
+              <label for="admin-email">Email</label>
+              <input id="admin-email" name="email" type="email" required />
+            </div>
+            <div class="field-group">
+              <label for="admin-password">Password</label>
+              <input id="admin-password" name="password" type="password" required />
+            </div>
+            <button class="button primary" type="submit">Login</button>
+            <p id="login-status" class="status-message" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="dashboard-view" class="hidden">
+          <div class="tabs" role="tablist" aria-label="Admin dashboard sections">
+            <button class="tab-button active" type="button" data-tab="projects" role="tab" aria-selected="true">Projects</button>
+            <button class="tab-button" type="button" data-tab="testimonials" role="tab" aria-selected="false">Testimonials</button>
+            <button class="tab-button" type="button" data-tab="inquiries" role="tab" aria-selected="false">Inquiries</button>
+          </div>
+
+          <div id="projects-panel" class="tab-panel active" role="tabpanel">
+            <div class="panel-header">
+              <h2>Projects</h2>
+            </div>
+            <form id="project-form" class="stacked-form card inner-card">
+              <input id="project-id" type="hidden" name="id" />
+              <div class="field-group">
+                <label for="project-title">Title</label>
+                <input id="project-title" name="title" type="text" required />
+              </div>
+              <div class="field-group">
+                <label for="project-summary">Summary</label>
+                <textarea id="project-summary" name="summary" rows="4" required></textarea>
+              </div>
+              <div class="field-group">
+                <label for="project-stack">Stack</label>
+                <input id="project-stack" name="stack" type="text" required placeholder="HTML, CSS, JavaScript, Node.js" />
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="project-live-url">Live URL</label>
+                  <input id="project-live-url" name="live_url" type="url" required />
+                </div>
+                <div class="field-group">
+                  <label for="project-repo-url">Repo URL</label>
+                  <input id="project-repo-url" name="repo_url" type="url" required />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="project-image">Image URL</label>
+                  <input id="project-image" name="image" type="url" />
+                </div>
+                <div class="field-group checkbox-group">
+                  <label for="project-featured">Show on home page</label>
+                  <input id="project-featured" name="featured" type="checkbox" />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="button primary" type="submit">Save project</button>
+                <button id="project-reset" class="button secondary" type="button">Reset</button>
+              </div>
+            </form>
+            <div id="projects-list" class="list-stack"></div>
+          </div>
+
+          <div id="testimonials-panel" class="tab-panel" role="tabpanel">
+            <div class="panel-header">
+              <h2>Testimonials</h2>
+            </div>
+            <form id="testimonial-form" class="stacked-form card inner-card">
+              <div class="field-group">
+                <label for="testimonial-name">Client name</label>
+                <input id="testimonial-name" name="client_name" type="text" required />
+              </div>
+              <div class="field-group">
+                <label for="testimonial-role">Role</label>
+                <input id="testimonial-role" name="role" type="text" required />
+              </div>
+              <div class="field-group">
+                <label for="testimonial-quote">Quote</label>
+                <textarea id="testimonial-quote" name="quote" rows="4" required></textarea>
+              </div>
+              <div class="form-actions">
+                <button class="button primary" type="submit">Add testimonial</button>
+              </div>
+            </form>
+            <div id="testimonials-list-admin" class="list-stack"></div>
+          </div>
+
+          <div id="inquiries-panel" class="tab-panel" role="tabpanel">
+            <div class="panel-header">
+              <h2>Inquiries</h2>
+            </div>
+            <div id="inquiries-list" class="list-stack"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/admin/admin.js" defer></script>
+  </body>
+</html>
