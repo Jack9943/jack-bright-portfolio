@@ -39,6 +39,20 @@ A full-stack portfolio website for Jack Bright built with HTML, CSS, vanilla Jav
    npm start
    ```
 
+## Railway deployment
+
+1. Deploy this repository as a Node.js service and provision a MySQL service in the same Railway project.
+2. Set these variables on the Node.js service, using Railway references for the MySQL service:
+   - `DB_HOST=${{MySQL.MYSQLHOST}}`
+   - `DB_USER=${{MySQL.MYSQLUSER}}`
+   - `DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}`
+   - `DB_NAME=portfolio`
+   - `NODE_ENV=production`
+   - `JWT_SECRET` to a unique, random value of at least 32 characters
+3. Run `npm run setup-db` once from the app service to create the schema and seed sample data. It preserves existing data and only seeds when the projects table is empty.
+4. Create an admin account with `npm run create-admin` from the app service.
+5. Generate a public domain for the Node.js service. Configure SMTP variables separately if email notifications are needed.
+
 ## Test URLs
 
 - Home page: http://localhost:3000/
